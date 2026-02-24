@@ -1,0 +1,205 @@
+import java.util.*;
+
+class Question {
+
+    private final String questionText;
+    private final List<String> options;
+    private final int correctAnswer;
+    private final String explanation;
+
+    public Question(String questionText, List<String> options, int correctAnswer, String explanation) {
+        this.questionText = questionText;
+        this.options = options;
+        this.correctAnswer = correctAnswer;
+        this.explanation = explanation;
+    }
+
+    public String getQuestionText() {
+        return questionText;
+    }
+
+    public List<String> getOptions() {
+        return options;
+    }
+
+    public boolean isCorrect(int answer) {
+        return answer == correctAnswer;
+    }
+
+    public String getExplanation() {
+        return explanation;
+    }
+}
+
+public class TechInterviewQuiz {
+
+    private static final List<Question> questions = new ArrayList<>();
+    private static int score = 0;
+
+    public static void main(String[] args) {
+
+        loadQuestions();
+        startQuiz();
+    }
+
+    private static void loadQuestions() {
+
+        questions.add(new Question(
+                "1. Which attribute improves accessibility for images in HTML?",
+                Arrays.asList("title", "alt", "src", "href"),
+                2,
+                "The 'alt' attribute provides alternative text for screen readers."
+        ));
+
+        questions.add(new Question(
+                "2. Which HTML5 tag is used to embed video?",
+                Arrays.asList("<media>", "<movie>", "<video>", "<embed-video>"),
+                3,
+                "<video> is the standard HTML5 element for embedding videos."
+        ));
+
+        questions.add(new Question(
+                "3. Which CSS property controls stacking order?",
+                Arrays.asList("position", "z-index", "display", "float"),
+                2,
+                "z-index defines the stack order of positioned elements."
+        ));
+
+        questions.add(new Question(
+                "4. What does box-sizing: border-box do?",
+                Arrays.asList(
+                        "Adds margin inside element",
+                        "Includes padding and border in width/height",
+                        "Removes border",
+                        "Makes element responsive"
+                ),
+                2,
+                "border-box includes padding and border within total width and height."
+        ));
+
+        questions.add(new Question(
+                "5. What is the output of: typeof null in JavaScript?",
+                Arrays.asList("null", "undefined", "object", "number"),
+                3,
+                "Due to a historical bug, typeof null returns 'object'."
+        ));
+
+        questions.add(new Question(
+                "6. Which method converts JSON string to object?",
+                Arrays.asList("JSON.parse()", "JSON.stringify()", "JSON.convert()", "JSON.toObject()"),
+                1,
+                "JSON.parse() converts JSON string into JavaScript object."
+        ));
+
+        questions.add(new Question(
+                "7. What is a closure in JavaScript?",
+                Arrays.asList(
+                        "Function inside loop",
+                        "Function with access to outer scope",
+                        "Private variable",
+                        "Class method"
+                ),
+                2,
+                "A closure allows a function to access variables from its outer scope."
+        ));
+
+        questions.add(new Question(
+                "8. Which index type improves large dataset performance?",
+                Arrays.asList("Primary Index", "Unique Index", "Clustered Index", "Foreign Index"),
+                3,
+                "Clustered index stores data physically in sorted order."
+        ));
+
+        questions.add(new Question(
+                "9. Which isolation level prevents dirty reads?",
+                Arrays.asList("Read Uncommitted", "Read Committed", "Repeatable Read", "Serializable"),
+                2,
+                "Read Committed prevents dirty reads."
+        ));
+
+        questions.add(new Question(
+                "10. What is normalization used for?",
+                Arrays.asList(
+                        "Increase redundancy",
+                        "Reduce redundancy",
+                        "Improve UI",
+                        "Encrypt data"
+                ),
+                2,
+                "Normalization reduces redundancy and improves data integrity."
+        ));
+    }
+
+    private static void startQuiz() {
+
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("======================================");
+        System.out.println("      ADVANCED TECH INTERVIEW QUIZ    ");
+        System.out.println("======================================\n");
+
+        for (Question q : questions) {
+
+            System.out.println(q.getQuestionText());
+
+            List<String> options = q.getOptions();
+            for (int i = 0; i < options.size(); i++) {
+                System.out.println((i + 1) + ". " + options.get(i));
+            }
+
+            int answer = getValidatedInput(scanner);
+
+            if (q.isCorrect(answer)) {
+                System.out.println("✔ Correct");
+                score++;
+            } else {
+                System.out.println("✘ Incorrect");
+            }
+
+            System.out.println("Explanation: " + q.getExplanation());
+            System.out.println("--------------------------------------\n");
+        }
+
+        displayResult();
+        scanner.close();
+    }
+
+    private static int getValidatedInput(Scanner scanner) {
+
+        int input;
+
+        while (true) {
+            System.out.print("Enter your answer (1-4): ");
+            if (scanner.hasNextInt()) {
+                input = scanner.nextInt();
+                if (input >= 1 && input <= 4) {
+                    break;
+                }
+            } else {
+                scanner.next();
+            }
+            System.out.println("Invalid input. Please enter 1-4.");
+        }
+
+        return input;
+    }
+
+    private static void displayResult() {
+
+        double percentage = (score * 100.0) / questions.size();
+
+        System.out.println("======================================");
+        System.out.println("                RESULT                ");
+        System.out.println("======================================");
+        System.out.println("Score      : " + score + "/" + questions.size());
+        System.out.println("Percentage : " + percentage + "%");
+
+        if (percentage >= 80) {
+            System.out.println("Performance: Outstanding 🎯");
+        } else if (percentage >= 60) {
+            System.out.println("Performance: Good 👍");
+        } else {
+            System.out.println("Performance: Needs Improvement 📚");
+        }
+    }
+}
