@@ -1,43 +1,43 @@
 import java.util.*;
 
-class Question {
-
-    private final String questionText;
-    private final List<String> options;
-    private final int correctAnswer;
-    private final String explanation;
-
-    public Question(String questionText, List<String> options, int correctAnswer, String explanation) {
-        this.questionText = questionText;
-        this.options = options;
-        this.correctAnswer = correctAnswer;
-        this.explanation = explanation;
-    }
-
-    public String getQuestionText() {
-        return questionText;
-    }
-
-    public List<String> getOptions() {
-        return options;
-    }
-
-    public boolean isCorrect(int answer) {
-        return answer == correctAnswer;
-    }
-
-    public String getExplanation() {
-        return explanation;
-    }
-}
-
 public class TechInterviewQuiz {
+
+    // Inner Question class (not public)
+    static class Question {
+
+        private final String questionText;
+        private final List<String> options;
+        private final int correctAnswer;
+        private final String explanation;
+
+        public Question(String questionText, List<String> options, int correctAnswer, String explanation) {
+            this.questionText = questionText;
+            this.options = options;
+            this.correctAnswer = correctAnswer;
+            this.explanation = explanation;
+        }
+
+        public String getQuestionText() {
+            return questionText;
+        }
+
+        public List<String> getOptions() {
+            return options;
+        }
+
+        public boolean isCorrect(int answer) {
+            return answer == correctAnswer;
+        }
+
+        public String getExplanation() {
+            return explanation;
+        }
+    }
 
     private static final List<Question> questions = new ArrayList<>();
     private static int score = 0;
 
     public static void main(String[] args) {
-
         loadQuestions();
         startQuiz();
     }
@@ -166,22 +166,20 @@ public class TechInterviewQuiz {
 
     private static int getValidatedInput(Scanner scanner) {
 
-        int input;
-
         while (true) {
             System.out.print("Enter your answer (1-4): ");
+
             if (scanner.hasNextInt()) {
-                input = scanner.nextInt();
+                int input = scanner.nextInt();
                 if (input >= 1 && input <= 4) {
-                    break;
+                    return input;
                 }
             } else {
                 scanner.next();
             }
+
             System.out.println("Invalid input. Please enter 1-4.");
         }
-
-        return input;
     }
 
     private static void displayResult() {
